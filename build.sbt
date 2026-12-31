@@ -26,10 +26,9 @@ lazy val ai4p = project.in(file("."))
     libraryDependencies += ("org.scala-js" %% "scalajs-java-securerandom" % "1.0.0").cross(CrossVersion.for3Use2_13),
 
     libraryDependencies ++= Seq(
-      // From JitPack. These only need a single %, as they are top-level projects there. They are pinned to a commit, so
-      // that this site only changes version when we choose to.
-      "com.github.wbillingsley" % "lavamaze" % "de67885fed",
-      "com.github.theintelligentbook" % "circuitsup" % "62ecc7545d"
+      // From JitPack. These only need a single %, as they are top-level projects there
+      "com.github.wbillingsley" % "lavamaze" % "master-SNAPSHOT",
+      "com.github.theintelligentbook" % "circuitsup" % "master-SNAPSHOT"
     ),
 
     // This is an application with a main method
