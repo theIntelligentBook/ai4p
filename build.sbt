@@ -5,22 +5,29 @@ val deployFull = taskKey[Unit]("Copies the fullLinkJS script to deployscripts/")
 
 import org.scalajs.linker.interface.ModuleSplitStyle
 
-ThisBuild / scalaVersion := "3.5.2"
+// Scala 3.9 is the current Long Term Support release line
+ThisBuild / scalaVersion := "3.9.0"
+
+val veautifulVersion = "0.4.0-SNAPSHOT"
 
 lazy val ai4p = project.in(file("."))
   .enablePlugins(ScalaJSPlugin)
   .settings(
-    resolvers ++= Resolver.sonatypeOssRepos("snapshots"),
+    // Needed while we depend on a -SNAPSHOT version of Veautiful
+    resolvers += Resolver.sonatypeCentralSnapshots,
+
+    // For Lava Maze and Circuits Up!
     resolvers += "jitpack" at "https://jitpack.io",
     libraryDependencies ++= Seq(
-      "com.wbillingsley" %%% "doctacular" % "0.3.0",
+      "com.wbillingsley" %% "doctacular" % veautifulVersion,
     ),
 
     // For java.security.SecureRandom which is used in UUID generation
-    libraryDependencies += ("org.scala-js" %%% "scalajs-java-securerandom" % "1.0.0").cross(CrossVersion.for3Use2_13),
+    libraryDependencies += ("org.scala-js" %% "scalajs-java-securerandom" % "1.0.0").cross(CrossVersion.for3Use2_13),
 
     libraryDependencies ++= Seq(
-      "com.github.wbillingsley" % "lavamaze" % "master-SNAPSHOT", // Need to single-% as it's a top-level jitpack project
+      // From JitPack. These only need a single %, as they are top-level projects there
+      "com.github.wbillingsley" % "lavamaze" % "master-SNAPSHOT",
       "com.github.theintelligentbook" % "circuitsup" % "master-SNAPSHOT"
     ),
 
@@ -34,17 +41,14 @@ lazy val ai4p = project.in(file("."))
     },
 
     // Used by GitHub Actions to get the script out from the .gitignored target directory
-    deployFast := {
+    // These mustn't be cached (sbt 2 caches tasks by default), or the file might not be copied.
+    deployFast := Def.uncached {
       val opt = (Compile / fastOptJS).value
       IO.copyFile(opt.data, new java.io.File("client/target/compiled.js"))
     },
 
-    deployFull := {
+    deployFull := Def.uncached {
       val opt = (Compile / fullOptJS).value
       IO.copyFile(opt.data, new java.io.File("client/target/compiled.js"))
     }
   )
-
-
-
-
