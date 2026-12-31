@@ -12,11 +12,7 @@ import typings.Marked
 import com.wbillingsley.veautiful.doctacular.*
 import Medium.* 
 
-given markdown:Markup = new Markup(Marked.parse(_)) {
-  // In Veautiful 0.4, a markdown slide's content is placed directly in the slide, which is a flexbox. That ignores floats,
-  // and stops margins collapsing. These decks were written for 0.3, so put the content in a div, as it did.
-  override def apply(data:String) = div(data)
-}
+given markdown:Markup = Markup(Marked.parse(_))
 
 @main def main() = {
     println("hello world")

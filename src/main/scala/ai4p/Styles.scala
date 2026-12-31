@@ -28,10 +28,6 @@ object Styles {
   ).register()
 
   def installStyles():Unit = {
-    // Veautiful 0.4 lays slides out as a column. These decks were written for 0.3, which used a row. (It affects slides
-    // whose content relies on filling the slide's height.)
-    VSlides.defaultTheme.addRules("flex-direction: row;")
-
     VSlides.defaultTheme.addRules(Map(
       "" -> "position: relative; top: 0px; overflow-y: auto;"
     ))
